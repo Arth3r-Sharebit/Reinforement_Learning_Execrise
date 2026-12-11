@@ -96,7 +96,7 @@ class BlackjackAgent:
                 obs = nxt_obs
 
             g = 0.0
-            for obs_t, action_t, reward_t in reversed(trajectory):
+            for obs_t, action_t, reward_t in trajectory:
                 g = reward_t + self.lr * g
                 self.returns[obs_t][action_t] += g
                 self.as_num[obs_t][action_t] += 1
